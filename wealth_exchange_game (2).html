@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealth Exchange – Life & Stock Market Simulator</title>
+<style>
+:root{--bg:#050b16;--panel:#0b1730;--panel2:#102345;--line:#1d3d68;--text:#eaf5ff;--muted:#91a9c5;--green:#57d6a1;--red:#ff718e;--gold:#70c9ff;--blue:#45b8ff;--shadow:0 12px 30px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123b70 0,#08162d 42%,#030711 100%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,select,input{font:inherit}button{cursor:pointer;color:var(--text);background:#102748;border:1px solid #285080;border-radius:7px;padding:7px 10px;transition:.15s}button:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:linear-gradient(180deg,#168bd0,#07528f);border-color:#48baff;font-weight:800}.danger{background:#482238;border-color:#87415c}.purple{background:#172d50;border-color:#3e70a8}
+.wrap{max-width:1600px;margin:auto;padding:16px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 15px;background:#071225ed;border:1px solid #204675;border-radius:12px;box-shadow:var(--shadow)}.brand{font-weight:900;letter-spacing:.11em;font-size:15px}.brand span{color:var(--blue)}.sub{font-size:11px;color:var(--muted);letter-spacing:.08em}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{padding:5px 9px;border-radius:30px;background:#10294a;border:1px solid #285080;font-size:12px;color:#c5e3ff}.pill strong{color:#69caff}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}.stat{background:linear-gradient(145deg,#102448,#09162c);border:1px solid #1e416d;border-radius:10px;padding:10px 13px;min-width:0}.stat label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat b{display:block;font-size:clamp(16px,2vw,22px);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:18px 2px 9px}.sectionhead h2{margin:0;font-size:16px}.sectionhead p{margin:2px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.stock{background:linear-gradient(180deg,#102344,#08152a);border:1px solid #24466f;border-radius:9px;overflow:hidden;box-shadow:0 4px 12px #0005;min-width:0}.stock.selected{border-color:#61c7ff;box-shadow:0 0 0 1px #61c7ff55,0 5px 14px #0006}.stockhead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;border-bottom:1px solid #1e416b;border-radius:0;background:#122b4d;padding:7px 8px;text-align:left}.company{display:flex;align-items:center;gap:6px;min-width:0}.emoji{font-size:19px}.ticker{font-weight:900;letter-spacing:.045em;font-size:12px}.co-name{font-size:10px;color:#a9c5e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stockbody{padding:8px}.price{font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}.change{font-size:11px;font-weight:750}.owned{font-size:10px;color:var(--muted);margin:3px 0 8px}.owned strong{color:#70d5ff;font-size:11px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.actions button{padding:5px 1px;font-size:10px;border-radius:5px;background:#0e2442;border-color:#285080}.actions.buy button{color:#82d8ff;background:#102b4b;border-color:#28628e}.actions.sell button{color:#8ce5c0;background:#102b38;border-color:#28645e}.actionlabel{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted);margin:6px 0 3px}
+.chartpanel{margin-top:13px;background:#071326;color:#e8f4ff;border-radius:10px;overflow:hidden;border:1px solid #24466f;box-shadow:var(--shadow)}.charttop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 12px;background:#0d2040;border-bottom:1px solid #24466f}.charttop h2{margin:0;font-size:14px}.charttop small{color:#91abc8}.charttools{display:flex;gap:6px;flex-wrap:wrap}.charttools button{background:#10294a;color:#cdeaff;border-color:#2b5684;padding:5px 8px;font-size:11px}.charttools button.active{background:#124d79;border-color:#57bfff}.chartcanvas{display:block;width:100%;height:330px;background:#071326}.legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 11px;background:#09182e;border-top:1px solid #1d3d68}.legend button{display:flex;align-items:center;gap:5px;color:#d8edff;background:#10294a;border-color:#285080;padding:4px 7px;font-size:10px}.legend button.off{opacity:.38}.swatch{width:14px;height:3px;border-radius:3px;display:inline-block}
+.bottomgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:12px}.panel{background:#0b1a33;border:1px solid #1d3d68;border-radius:10px;padding:12px}.panel h3{margin:0 0 8px;font-size:14px}.panel p{margin:5px 0}.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #193456;font-size:12px}.row:last-child{border:0}.eventbox{background:#10294a;border-left:3px solid var(--blue);padding:10px;border-radius:5px;font-size:13px}.log{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:6px}.logitem{font-size:11px;color:#c5dcf4;border-bottom:1px solid #193456;padding-bottom:5px}.year{font-weight:900;color:#71caff;margin-right:7px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.notice{font-size:11px;color:var(--muted);max-width:700px}.setup{max-width:760px;margin:38px auto;background:linear-gradient(145deg,#102448,#071326);border:1px solid #285080;border-radius:15px;padding:22px;box-shadow:var(--shadow)}.setup h1{font-size:26px;margin:0 0 5px}.setup .intro{color:var(--muted);margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#c6e4ff;font-weight:700}.field input,.field select{background:#061226;color:var(--text);border:1px solid #285080;border-radius:7px;padding:10px}.careerinfo{grid-column:1/-1;background:#0c2342;border:1px solid #24466f;border-radius:8px;padding:10px;color:#c2dff8;font-size:12px}.startrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;flex-wrap:wrap}.hidden{display:none!important}.tag{font-size:10px;background:#153254;border-radius:30px;padding:3px 7px;color:#d3eaff}.modalshade{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(500px,100%);background:#0b1a33;border:1px solid #3c72a8;border-radius:12px;padding:18px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px}.modal p{color:#bac9bd;font-size:13px}.footer{text-align:center;color:#718cab;font-size:10px;padding:18px 0 8px}
+@media(max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){.wrap{padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:first-child{grid-column:span 2}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottomgrid{grid-template-columns:1fr}.chartcanvas{height:250px}.formgrid{grid-template-columns:1fr}.careerinfo{grid-column:auto}}@media(max-width:380px){.actions button{font-size:9px}.stockbody{padding:6px}.price{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="topbar">
+  <div><div class="brand">🌐 WEALTH <span>EXCHANGE</span></div><div class="sub">LIFE SIMULATOR · HISTORICAL MARKET MODE · 2000–2030</div></div>
+  <div class="topright"><span class="pill">🗓️ <strong id="topYear">2000</strong></span><span class="pill">💹 Portfolio P/L: <strong id="portfolioPL">0 €</strong></span><span class="pill">⏱️ Nächster Tick: <strong>2 Jahre</strong></span></div>
+ </header>
+ <section id="setup" class="setup">
+  <div class="sub">DEIN LEBEN · DEINE ENTSCHEIDUNGEN · DEIN VERMÖGEN</div><h1>Wirst du bis 2030 Millionär?</h1>
+  <p class="intro">Starte im Jahr 2000 mit 18 Jahren. Wähle deinen Beruf und dein Einkommen. Es gibt keine Ausbildung und keine Studienkosten. Investiere an einer Börse, deren Kurse von historischen Marktphasen inspiriert sind.</p>
+  <div class="formgrid">
+   <div class="field"><label for="playerName">Name</label><input id="playerName" maxlength="24" value="Spieler"></div>
+   <div class="field"><label for="career">Beruf auswählen</label><select id="career">
+    <option value="worker">Angestellter</option><option value="craft">Handwerk</option><option value="it">IT / Software</option><option value="business">Wirtschaft</option><option value="engineer">Ingenieur</option><option value="teacher">Lehrer</option><option value="law">Jurist</option><option value="medicine">Arzt</option>
+   </select></div>
+   <div class="careerinfo" id="careerInfo">–</div>
+  </div>
+  <div class="startrow"><span class="muted" style="font-size:11px">Startkapital und Glück werden zufällig vergeben. Du arbeitest sofort. Spielwährung: €.</span><button class="primary" id="startGame">Börse betreten →</button></div>
+ </section>
+ <main id="game" class="hidden">
+  <section class="stats">
+   <div class="stat"><label>Gesamtvermögen · <span id="playerLabel">Spieler</span></label><b id="netWorth">–</b></div>
+   <div class="stat"><label>Bargeld / Konto</label><b id="cash">–</b></div>
+   <div class="stat"><label>Portfolio-Wert</label><b id="portfolio">–</b></div>
+   <div class="stat"><label>Jahres-Nettoeinkommen</label><b id="income">–</b></div>
+   <div class="stat"><label>Alter · Glück</label><b id="ageLuck">18 · –</b></div>
+  </section>
+  <div class="sectionhead"><div><h2>🏦 International Exchange</h2><p>Kaufe und verkaufe Anteile. Klicke einen Titel an, um ihn im Kursdiagramm hervorzuheben.</p></div><span class="tag" id="roundTag">ZEITSCHRITT 0 / 15</span></div>
+  <section class="grid" id="stockGrid" aria-label="Aktien und Anlagewerte"></section>
+  <section class="chartpanel">
+   <div class="charttop"><div><h2>📉 Kursentwicklung</h2><small>Alle Kurse sind auf 100 zu Beginn des jeweiligen Wertpapiers normiert.</small></div><div class="charttools"><button id="showAll" class="active">Alle Kurse</button><button id="showSelected">Nur Auswahl</button><button id="toggleSmooth">Linienstil: Gerade</button></div></div>
+   <canvas id="chart" class="chartcanvas" aria-label="Kursdiagramm"></canvas>
+   <div class="legend" id="legend"></div>
+  </section>
+  <section class="bottomgrid">
+   <div class="panel"><h3>🌍 Weltgeschehen & Marktnews</h3><div class="eventbox" id="event">Willkommen im Jahr 2000. Die Börse ist geöffnet.</div><div class="row"><span class="muted">Karriere</span><strong id="jobName">–</strong></div><div class="row"><span class="muted">Jahresgehalt (brutto)</span><strong id="grossSalary">–</strong></div></div>
+   <div class="panel"><h3>📜 Deine Lebensgeschichte</h3><div class="log" id="log"><div class="logitem">2000 · Du bist 18 Jahre alt und startest dein neues Leben.</div></div></div>
+  </section>
+  <div class="controls"><div class="notice">Spielsimulation in Euro. Die Kurse sind historisch inspirierte Näherungen und keine exakten Börsenkurse oder Anlageempfehlungen. RAM/Speicherchips erhalten im Tick 2026 einen außergewöhnlichen Preissprung als Simulation des Booms Ende 2025.</div><button class="primary" id="advance">⏩ 2 Jahre vorspulen</button></div>
+ </main>
+ <section id="ending" class="setup hidden"><div class="sub">SIMULATION BEENDET</div><h1>🏆 Dein Leben im Jahr 2030</h1><p class="intro">Du bist jetzt 48 Jahre alt. Das ist deine Abschlussbilanz.</p><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><label>Endvermögen</label><b id="finalWorth">–</b></div><div class="stat"><label>Portfolio-Gewinn</label><b id="finalPL">–</b></div></div><div id="finalSummary" class="panel"></div><button class="primary" id="newGame" style="margin-top:14px">Neues Leben starten ↻</button></section>
+ <div class="footer">WEALTH EXCHANGE · SINGLE-FILE OFFLINE GAME · KEINE ECHTEN TRANSAKTIONEN</div>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const euro=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const fmtNum=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(n);
+const careers={
+ worker:{name:'Angestellter',years:0,cost:0,gross:30000},craft:{name:'Handwerk',years:0,cost:0,gross:42000},it:{name:'IT / Software',years:0,cost:0,gross:68000},business:{name:'Wirtschaft',years:0,cost:0,gross:55000},engineer:{name:'Ingenieur',years:0,cost:0,gross:74000},teacher:{name:'Lehrer',years:0,cost:0,gross:46000},law:{name:'Jurist',years:0,cost:0,gross:94000},medicine:{name:'Arzt',years:0,cost:0,gross:112000}
+};
+const years=[2002,2004,2006,2008,2010,2012,2014,2016,2018,2020,2022,2024,2026,2028,2030];
+const assets=[
+ {id:'spx',ticker:'WETF',name:'Welt-ETF',icon:'🌍',price:100,vol:.09,returns:[-30,25,20,15,-38,30,18,20,18,-10,35,-18,35,15,12],color:'#319b68'},
+ {id:'aapl',ticker:'AAPL',name:'Apple',icon:'🍎',price:2.2,vol:.2,returns:[-50,45,55,35,-45,70,42,35,18,-18,95,-28,48,22,18],color:'#63b6e8'},
+ {id:'msft',ticker:'MSFT',name:'Microsoft',icon:'🪟',price:28,vol:.16,returns:[-38,10,15,18,-38,32,25,25,20,-8,62,-24,42,18,15],color:'#a88be8'},
+ {id:'nvda',ticker:'NVDA',name:'Nvidia',icon:'🟩',price:3.5,vol:.32,returns:[-62,40,50,25,-55,55,30,75,85,-48,230,-42,155,28,16],color:'#70bd55'},
+ {id:'amzn',ticker:'AMZN',name:'Amazon',icon:'📦',price:4.5,vol:.24,returns:[-82,80,48,28,-48,68,45,32,28,-22,85,-48,65,23,16],color:'#e4a34d'},
+ {id:'sap',ticker:'SAP',name:'SAP',icon:'🔷',price:34,vol:.15,returns:[-42,24,18,12,-42,28,20,18,16,4,48,-28,52,16,12],color:'#d47c9a'},
+ {id:'tsla',ticker:'TSLA',name:'Tesla',icon:'🚗',price:18,vol:.35,start:2010,returns:[0,0,0,0,115,65,25,70,35,740,-65,95,20,15,12],color:'#db655c'},
+ {id:'ram',ticker:'RAM',name:'RAM / Speicherchips',icon:'🧠',price:18,vol:.25,returns:[-12,22,-8,25,-32,35,-20,45,-42,55,-32,22,350,-25,12],color:'#e8bd54'},
+ {id:'re',ticker:'REIT',name:'Immobilien',icon:'🏠',price:100,vol:.09,returns:[10,16,18,8,-24,-5,10,17,15,12,16,5,-8,10,12],color:'#60b9a8'},
+ {id:'gold',ticker:'GOLD',name:'Gold',icon:'🥇',price:27,vol:.12,returns:[5,15,45,8,35,5,-5,20,-2,25,8,15,10,8,7],color:'#bd9c4a'}
+];
+let state=null,selected='spx',visible=new Set(assets.map(a=>a.id)),showOnlySelected=false,smooth=false;
+const marketHistory={};
+function careerInfo(){const c=careers[$('career').value];$('careerInfo').textContent=`Beruf: ${c.name} · Brutto-Jahresgehalt: ${euro(c.gross)}. Du kannst sofort arbeiten und verdienst ab der ersten Runde Geld.`;}
+$('career').addEventListener('change',careerInfo);careerInfo();
+function pval(a){return state.prices[a.id]||0}
+function portfolioValue(){return assets.reduce((sum,a)=>sum+(state.holdings[a.id]||0)*pval(a),0)}
+function totalCostBasis(){return Object.values(state.costBasis).reduce((a,b)=>a+b,0)}
+function unrealizedPL(){return portfolioValue()-totalCostBasis()+state.realizedPL}
+function netWorth(){return state.cash+portfolioValue()}
+function log(text){state.log.unshift({year:state.year,text});renderLog()}
+function renderLog(){ $('log').innerHTML=state.log.slice(0,24).map(x=>`<div class="logitem"><span class="year">${x.year}</span>${x.text}</div>`).join('') }
+function start(){
+ const ckey=$('career').value,c=careers[ckey];
+ state={name:$('playerName').value.trim()||'Spieler',career:ckey,year:2000,age:18,studyDone:0,luck:Math.floor(15+Math.random()*86),cash:Math.round(18000+Math.random()*42000),initialCash:0,salary:0,totalIncome:0,holdings:{},costBasis:{},realizedPL:0,prices:{},changes:{},priceHistory:{},log:[],round:0};
+ state.initialCash=state.cash;
+ assets.forEach(a=>{state.holdings[a.id]=0;state.costBasis[a.id]=0;state.prices[a.id]=a.price;state.changes[a.id]=0;state.priceHistory[a.id]=a.start&&a.start>2000?[]:[{year:2000,price:a.price}]});
+ $('setup').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');
+ selected='spx';visible=new Set(assets.map(a=>a.id));showOnlySelected=false;
+ log(`Du startest mit ${euro(state.cash)} und ${state.luck} Glückspunkten. Willkommen an der Börse.`);
+ log(`Du wählst: ${c.name}.`);
+ render();$('event').textContent='2000: Die Dotcom-Euphorie ist groß. Gleichzeitig ist der Technologiesektor anfällig für Rückschläge.';
+}
+function stockCard(a){
+ const qty=state.holdings[a.id]||0,price=pval(a),change=state.changes[a.id]||0,available=!a.start||state.year>=a.start;
+ const cls=change>0?'green':change<0?'red':'muted',arrow=change>0?'▲':change<0?'▼':'•';
+ return `<article class="stock ${selected===a.id?'selected':''}" data-card="${a.id}">
+  <button class="stockhead" data-select="${a.id}" title="${a.name} im Diagramm hervorheben"><span class="company"><span class="emoji">${a.icon}</span><span style="min-width:0"><span class="ticker">${a.ticker}</span><br><span class="co-name">${a.name}</span></span></span><span class="change ${cls}">${available?`${change>0?'+':''}${fmtNum(change)}% ${arrow}`:'IPO 2010'}</span></button>
+  <div class="stockbody"><div class="price">${available?euro(price):'Noch nicht gelistet'}</div><div class="owned">${available?`Bestand: <strong>${fmtNum(qty)}</strong> · Wert: ${euro(qty*price)}`:'Handel startet 2010'}</div>
+   <div class="actionlabel"><span>Kaufen</span><span>Buy</span></div><div class="actions buy">${[1,10,100,'max'].map(n=>`<button data-trade="buy" data-id="${a.id}" data-n="${n}" ${!available?'disabled':''}>${n==='max'?'Max':n}</button>`).join('')}</div>
+   <div class="actionlabel"><span>Verkaufen</span><span>Sell</span></div><div class="actions sell">${[1,10,100,'all'].map(n=>`<button data-trade="sell" data-id="${a.id}" data-n="${n}" ${!available||qty<=0?'disabled':''}>${n==='all'?'All':n}</button>`).join('')}</div>
+  </div></article>`;
+}
+function render(){
+ const c=careers[state.career],pv=portfolioValue(),nw=netWorth(),pl=unrealizedPL();
+ $('topYear').textContent=state.year;$('portfolioPL').textContent=(pl>=0?'+':'')+euro(pl);$('portfolioPL').className=pl>=0?'green':'red';
+ $('playerLabel').textContent=state.name;$('netWorth').textContent=euro(nw);$('cash').textContent=euro(state.cash);$('cash').className=state.cash<0?'red':'';$('portfolio').textContent=euro(pv);$('income').textContent=euro(state.salary);$('ageLuck').textContent=`${state.age} · ${state.luck}/100`;$('roundTag').textContent=`ZEITSCHRITT ${state.round} / 15`;
+ $('stockGrid').innerHTML=assets.map(stockCard).join('');
+ $('jobName').textContent=c.name;$('grossSalary').textContent=euro(c.gross);
+ $('advance').textContent=state.year>=2030?'Ergebnis anzeigen →':'⏩ 2 Jahre vorspulen';$('advance').disabled=false;
+ renderLegend();drawChart();
+}
+function trade(type,id,nRaw){
+ const a=assets.find(x=>x.id===id);if(!a||a.start&&state.year<a.start)return;
+ const price=pval(a),qty=state.holdings[id]||0;let n;
+ if(nRaw==='max')n=Math.floor(Math.max(0,state.cash)/price);else if(nRaw==='all')n=qty;else n=Number(nRaw);
+ if(!Number.isFinite(n)||n<=0)return;
+ if(type==='buy'){
+  const cost=n*price;if(cost>state.cash+1e-8){toast(`Nicht genug Bargeld. Es fehlen ${euro(cost-state.cash)}.`);return;}
+  state.cash-=cost;state.holdings[id]+=n;state.costBasis[id]+=cost;log(`Gekauft: ${fmtNum(n)} × ${a.ticker} zu ${euro(price)} (${euro(cost)}).`);toast(`${a.ticker}: ${fmtNum(n)} Anteile gekauft.`);
+ }else{
+  if(n>qty){toast(`Du besitzt nur ${fmtNum(qty)} Anteile von ${a.ticker}.`);return;}
+  const avg=qty?state.costBasis[id]/qty:0,proceeds=n*price,base=n*avg;state.cash+=proceeds;state.holdings[id]-=n;state.costBasis[id]=Math.max(0,state.costBasis[id]-base);state.realizedPL+=proceeds-base;log(`Verkauft: ${fmtNum(n)} × ${a.ticker} zu ${euro(price)}. Ergebnis dieses Verkaufs: ${euro(proceeds-base)}.`);toast(`${a.ticker}: Verkauf für ${euro(proceeds)}.`);
+ }
+ render();
+}
+let toastTimer;function toast(msg){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8f1e9;color:#152019;padding:10px 16px;border-radius:9px;box-shadow:0 5px 20px #0007;z-index:10;font-weight:750;font-size:13px;max-width:90vw;text-align:center';document.body.appendChild(el)}el.textContent=msg;el.style.opacity='1';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity='0',2200)}
+$('stockGrid').addEventListener('click',e=>{const sel=e.target.closest('[data-select]');if(sel){selected=sel.dataset.select;showOnlySelected=true;$('showAll').classList.remove('active');$('showSelected').classList.add('active');render();return;}const b=e.target.closest('[data-trade]');if(b)trade(b.dataset.trade,b.dataset.id,b.dataset.n)});
+function renderLegend(){ $('legend').innerHTML=assets.filter(a=>!a.start||state.year>=a.start).map(a=>`<button data-legend="${a.id}" class="${visible.has(a.id)?'':'off'}"><span class="swatch" style="background:${a.color}"></span>${a.ticker}</button>`).join(''); }
+$('legend').addEventListener('click',e=>{const b=e.target.closest('[data-legend]');if(!b)return;const id=b.dataset.legend;if(visible.has(id))visible.delete(id);else visible.add(id);renderLegend();drawChart()});
+$('showAll').onclick=()=>{showOnlySelected=false;$('showAll').classList.add('active');$('showSelected').classList.remove('active');drawChart()};
+$('showSelected').onclick=()=>{showOnlySelected=true;$('showSelected').classList.add('active');$('showAll').classList.remove('active');drawChart()};
+$('toggleSmooth').onclick=()=>{smooth=!smooth;$('toggleSmooth').textContent='Linienstil: '+(smooth?'Kurve':'Gerade');drawChart()};
+function drawChart(){
+ const canvas=$('chart'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,rect.width),h=Math.max(200,rect.height);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.fillStyle='#071326';ctx.fillRect(0,0,w,h);
+ const pad={l:48,r:16,t:18,b:29},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ ctx.strokeStyle='#183454';ctx.lineWidth=1;ctx.font='10px Arial';ctx.fillStyle='#8baacb';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let i=0;i<=5;i++){let y=pad.t+ch*i/5;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(Math.round(300-i*60)),pad.l-8,y)}
+ ctx.textAlign='center';ctx.textBaseline='top';for(let i=0;i<=5;i++){let x=pad.l+cw*i/5;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);ctx.stroke();ctx.fillText(String(2000+i*6),x,h-21)}
+ const shown=assets.filter(a=>visible.has(a.id)&&(!showOnlySelected||a.id===selected)&&(!a.start||state.year>=a.start));
+ shown.forEach(a=>{
+  const hist=state.priceHistory[a.id];if(!hist||hist.length<2)return;const first=hist.find(v=>v.year>=(a.start||2000))||hist[0];if(!first||!first.price)return;
+  const pts=hist.map(v=>({x:pad.l+((v.year-2000)/30)*cw,y:v.price/first.price*100}));
+  ctx.beginPath();ctx.strokeStyle=a.color;ctx.lineWidth=a.id===selected?2.8:1.9;ctx.lineJoin='round';ctx.lineCap='round';
+  pts.forEach((p,i)=>{let yy=pad.t+ch-(Math.max(0,Math.min(300,p.y))/300)*ch;if(i===0)ctx.moveTo(p.x,yy);else if(smooth){const prev=pts[i-1],px=pad.l+((prev.x-pad.l+p.x-pad.l)/2);const py=pad.t+ch-(Math.max(0,Math.min(300,prev.y))/300)*ch;ctx.quadraticCurveTo(prev.x,py,px,(py+yy)/2);ctx.lineTo(p.x,yy)}else ctx.lineTo(p.x,yy)});ctx.stroke();
+  const last=pts[pts.length-1];if(last){ctx.fillStyle=a.color;ctx.beginPath();ctx.arc(last.x,pad.t+ch-(Math.max(0,Math.min(300,last.y))/300)*ch,a.id===selected?3.5:2,0,Math.PI*2);ctx.fill()}
+ });
+ ctx.fillStyle='#8baacb';ctx.textAlign='left';ctx.textBaseline='top';ctx.font='10px Arial';ctx.fillText('Index (Start = 100)',pad.l+5,pad.t+4);
+ if(!shown.some(a=>(state.priceHistory[a.id]||[]).length>1)){ctx.fillStyle='#8baacb';ctx.textAlign='center';ctx.font='13px Arial';ctx.fillText('Noch nicht genügend Kursdaten – überspringe die ersten Jahre.',w/2,h/2)}
+}
+const events={2002:'Dotcom-Krise: Viele Internet- und Technologieaktien verlieren stark an Wert.',2004:'Die Börsen erholen sich. Onlinehandel und Software werden zunehmend wichtiger.',2006:'Immobilienboom und günstige Kredite prägen viele Märkte.',2008:'Globale Finanzkrise: Banken geraten unter Druck, Aktien und Immobilien fallen.',2010:'Nach der Finanzkrise beginnt eine schrittweise Erholung. Tesla kommt an die Börse.',2012:'Niedrige Zinsen stützen Immobilien und Aktienmärkte.',2014:'Smartphones, Cloud und digitale Dienste wachsen weiter.',2016:'Technologie- und Halbleiterunternehmen gewinnen an Bedeutung.',2018:'Handelskonflikte und Konjunktursorgen sorgen für stärkere Schwankungen.',2020:'Corona-Krise: Erst starke Unsicherheit, danach eine kräftige Erholung vieler Märkte.',2022:'Inflation und steigende Zinsen belasten Aktien und Immobilien.',2024:'Der KI-Boom steigert die Nachfrage nach Rechenzentren und leistungsfähigen Chips.',2026:'RAM-Preisschock: Als Spielereignis steigen Speicherchip-Preise nach dem Boom Ende 2025 außergewöhnlich stark.',2028:'Nach dem extremen Speicherboom normalisieren sich die RAM-Preise teilweise.',2030:'Die letzte Etappe ist erreicht. Zeit, Bilanz zu ziehen.'};
+function yearlyLife(){
+ const c=careers[state.career];
+ const net=c.gross*.70;state.cash+=net-19000;state.totalIncome+=net;state.salary=net;
+ log(`Berufsjahr als ${c.name}: ${euro(net)} Netto-Einkommen minus 19.000 € Lebenshaltungskosten.`);
+}
+
+function advance(){
+ if(state.year>=2030){finish();return;}
+ const target=state.year+2;yearlyLife();yearlyLife();
+ const idx=years.indexOf(target);
+ assets.forEach(a=>{
+  if(a.start&&target<a.start){state.changes[a.id]=0;return;}
+  if(a.start&&state.year<a.start&&target>=a.start){state.priceHistory[a.id].push({year:a.start,price:state.prices[a.id]});}
+  const base=(a.returns[idx]??8)/100;const noise=(Math.random()-.5)*a.vol;const luck=(state.luck-50)/1000;let r=base+noise+luck;
+  if(a.id==='ram'&&target===2026)r=3.5+(Math.random()*.6); // simulierter Preissprung ab Ende 2025
+  if(a.id==='ram'&&target===2028)r=-.25+(Math.random()*.08);
+  r=Math.max(-.82,Math.min(4.5,r));state.prices[a.id]=Math.max(.05,state.prices[a.id]*(1+r));state.changes[a.id]=r*100;
+  state.priceHistory[a.id].push({year:target,price:state.prices[a.id]});
+ });
+ state.year=target;state.age+=2;state.round++;
+ let ev=events[target]||'Die Wirtschaft entwickelt sich weiter.';
+ if(Math.random()<.25){const win=Math.random()<state.luck/100;const amount=Math.round((2500+Math.random()*6500)/100)*100;if(win){state.cash+=amount;ev+=` Zufallsereignis: Du erhältst einen Bonus von ${euro(amount)}.`;log(`Glück gehabt: Bonus von ${euro(amount)}.`)}else{state.cash-=amount;ev+=` Zufallsereignis: Eine unerwartete Ausgabe von ${euro(amount)}.`;log(`Unerwartete Ausgabe: ${euro(amount)}.`)}}
+ if(state.cash<0){state.cash*=1.04;ev+=' Dein Konto ist im Minus; Schulden wachsen durch Zinsen.'}
+ $('event').textContent=target+': '+ev;log('Marktupdate: '+ev);render();
+ if(state.year>=2030)$('advance').textContent='Ergebnis anzeigen →';
+}
+$('advance').addEventListener('click',()=>{if(state.year>=2030)finish();else advance()});
+function finish(){
+ $('game').classList.add('hidden');$('ending').classList.remove('hidden');const final=netWorth(),pl=unrealizedPL();$('finalWorth').textContent=euro(final);$('finalPL').textContent=(pl>=0?'+':'')+euro(pl);$('finalPL').className=pl>=0?'green':'red';
+ const rank=assets.map(a=>({a,value:(state.holdings[a.id]||0)*pval(a)})).sort((a,b)=>b.value-a.value);const c=careers[state.career];
+ $('finalSummary').innerHTML=`<div class="row"><span>Name</span><strong>${escapeHtml(state.name)}</strong></div><div class="row"><span>Beruf</span><strong>${c.name}</strong></div><div class="row"><span>Alter</span><strong>${state.age} Jahre</strong></div><div class="row"><span>Startvermögen</span><strong>${euro(state.initialCash)}</strong></div><div class="row"><span>Gesamtes Netto-Arbeitseinkommen</span><strong>${euro(state.totalIncome)}</strong></div><div class="row"><span>Bargeld / Schulden</span><strong>${euro(state.cash)}</strong></div><div class="row"><span>Größte Position</span><strong>${rank[0].a.name} (${euro(rank[0].value)})</strong></div><div class="row"><span>Glück</span><strong>${state.luck}/100</strong></div>`;
+}
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('startGame').addEventListener('click',e=>{e.preventDefault();try{start()}catch(err){console.error('Startfehler:',err);toast('Spielstart fehlgeschlagen. Bitte Seite neu laden.')}});$('newGame').onclick=()=>{state=null;$('ending').classList.add('hidden');$('setup').classList.remove('hidden')};
+window.addEventListener('resize',()=>{if(state&&!$('game').classList.contains('hidden'))drawChart()});
+})();
+</script>
+</body></html>
